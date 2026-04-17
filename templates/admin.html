@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Global Operations Command (Admin)</h2>
+    <p style="color: var(--text-muted); margin-bottom: 20px;">Review and dispatch personnel to active incidents.</p>
+    
+    {% if reports %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID / Date</th>
+                    <th>Reporter</th>
+                    <th>Type</th>
+                    <th>Details</th>
+                    <th>Location</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in reports %}
+                <tr>
+                    <td>
+                        <span style="font-size: 10px; color: var(--text-muted);">{{ r.id[:8] }}...</span><br>
+                        {{ r.date.split('T')[0] }}
+                    </td>
+                    <td>
+                        {{ r.users.name }}<br>
+                        <span style="font-size: 12px; color: var(--text-muted);">Ph: {{ r.users.phone }}</span>
+                    </td>
+                    <td><span class="type-badge type-{{ r.type }}">{{ r.type }}</span></td>
+                    <td style="max-width: 250px;">
+                        <strong>{{ r.title }}</strong><br>
+                        <span style="font-size: 13px; color: var(--text-muted);">{{ r.description }}</span>
+                    </td>
+                    <td>{{ r.location }}<br>({{ r.pincode }})</td>
+                    <td>
+                        <form method="POST" action="" style="display: flex; gap: 8px;">
+                            <input type="hidden" name="report_id" value="{{ r.id }}">
+                            <select name="status" style="width: auto; padding: 6px; font-size: 12px;">
+                                <option value="Pending" {% if r.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                <option value="Investigating" {% if r.status == 'Investigating' %}selected{% endif %}>Investigating</option>
+                                <option value="Resolved" {% if r.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                            </select>
+                            <button type="submit" class="btn btn-small">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="text-align: center; color: var(--text-muted); margin: 40px 0;">Database is cleared. No active cases.</p>
+    {% endif %}
+</div>
+{% endblock %}

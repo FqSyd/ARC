@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    <h2>Public Area Search Terminal</h2>
+    <p style="color: var(--text-muted); margin-bottom: 24px;">Enter a Pincode/ZIP to view unclassified public crime reports in the sector.</p>
+    
+    <form method="POST" action="" style="display: flex; gap: 12px; margin-bottom: 30px;">
+        <input type="text" name="pincode" placeholder="Enter Pincode (e.g. 10001)" value="{{ searched_pincode or '' }}" required style="flex: 1;">
+        <button type="submit" class="btn" style="width: auto;">INITIATE SCAN</button>
+    </form>
+
+    {% if searched_pincode %}
+        <h3 style="border-top: 1px solid var(--border); padding-top: 20px;">Scan Results for Sector: {{ searched_pincode }}</h3>
+        
+        {% if reports and reports|length > 0 %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Classification</th>
+                        <th>Details</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in reports %}
+                    <tr>
+                        <td>{{ r.date.split('T')[0] }}</td>
+                        <td><span class="type-badge type-{{ r.type }}">{{ r.type }}</span></td>
+                        <td>
+                            <strong>{{ r.title }}</strong><br>
+                            <span style="font-size: 13px; color: var(--text-muted);">Loc: {{ r.location }}</span>
+                        </td>
+                        <td><span class="status-badge status-{{ r.status }}">{{ r.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div style="background-color: rgba(34, 197, 94, 0.1); padding: 20px; border-radius: 4px; border: 1px solid var(--green-safe); text-align: center;">
+                <p style="margin: 0; color: var(--green-safe); font-weight: bold;">SECTOR CLEAR</p>
+                <p style="margin: 5px 0 0 0; font-size: 14px; color: var(--text-muted);">No recorded incidents found in this pincode jurisdiction.</p>
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1 style="border-bottom: 1px solid var(--border); padding-bottom: 16px;">Welcome, {{ session.get('user_name') }}</h1>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+        <div class="card" style="text-align: center;">
+            <h3 style="color: var(--red-alert);">File a New Report</h3>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Report an ongoing crime, public complaint, or missing person immediately.</p>
+            <a href="{{ url_for('submit_report') }}" class="btn">INITIALIZE REPORT</a>
+        </div>
+        
+        <div class="card" style="text-align: center;">
+            <h3 style="color: var(--accent);">Track Submissions</h3>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Review the status of your submitted cases by the responding units.</p>
+            <a href="{{ url_for('track_reports') }}" class="btn btn-secondary">VIEW ARCHIVE</a>
+        </div>
+    </div>
+    
+    <div style="margin-top: 40px; border-top: 1px solid var(--border); padding-top: 20px; text-align: center;">
+        <p style="color: var(--text-muted);">Investigative Guest Search Terminal</p>
+        <a href="{{ url_for('search') }}" style="color: var(--accent); text-decoration: none; font-weight: bold;">[ ACCESS PUBLIC DATABASE ]</a>
+    </div>
+</div>
+{% endblock %}
